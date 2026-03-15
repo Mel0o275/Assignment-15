@@ -1,0 +1,15 @@
+{
+  "name": "mai-bakry-ahmed---c45-node.js-10am-4pm-(dokki)-offline---assignment-15",
+  "version": "1.0.0",
+  "main": "./dist/main.js",
+  "scripts": {
+    "dev": "concurrently \"tsc --watch\" \"node --watch dist/main.js\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
