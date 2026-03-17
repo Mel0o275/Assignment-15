@@ -6,6 +6,7 @@ class User {
     protected phone: string;
     private age: number;
     private static _count: number = 0;
+    public notebooks: NoteBook[] = [];
 
     public static get count(): number {
         return User._count;
@@ -29,14 +30,16 @@ class User {
     public displayInfo(): void {
         console.log(`ID: ${this.id}, Name: ${this.name}, Phone: ${this.phone}`);
     }
+
+    public addNotebook(nb: NoteBook): void {
+        this.notebooks.push(nb);
+    }
 }
 
 class Admin extends User {
-    private note: string;
 
-    constructor(name: string, email: string, password: string, phone: string, age: number, note: string) {
+    constructor(name: string, email: string, password: string, phone: string, age: number) {
         super(name, email, password, phone, age);
-        this.note = note;
     }
 
     public manageNote(note: Note): void {
@@ -51,6 +54,9 @@ class Admin extends User {
 class Note {
     public static count: number = 0;
     private _id: number;
+    private user: User;
+    public title: string;
+    public content: string;
 
     public get id(): number {
         return this._id;
@@ -58,9 +64,6 @@ class Note {
     public set id(value: number) {
         this._id = value;
     }
-    public title: string;
-    public content: string;
-    private user: User;
 
     constructor(id: number, title: string, content: string, user: User) {
         this.title = title;
@@ -76,7 +79,7 @@ class Note {
         console.log(`Created by: ${this.user.name}`);
     }
 
-    public preview(): string { // Change return type to string
+    public preview(): string { 
         return `Preview of Note "${this.title}": ${this.content.substring(0, 20)}...`;
     }
 }
@@ -99,14 +102,6 @@ class NoteBook {
     }
 }
 
-class UserWithNotebooks extends User {
-    public notebooks: NoteBook[] = [];
-
-    public addNoteBook(nb: NoteBook): void {
-        this.notebooks.push(nb);
-    }
-}
-
 class Storage<T> {
     private items: T[] = [];
 
@@ -123,11 +118,13 @@ class Storage<T> {
     }
 }
 
-const myUser = new User("Alice", "alice@example.com", "pass123", "555-0102", 25);
-const myNotebook = new NoteBook();
+const user = new User("Melo", "melo@mail.com", "123", "010000000", 22);
+const notebook = new NoteBook();
 
-myNotebook.addNote("Deep Work", "This is a long note about focus and productivity.", myUser);
-myNotebook.listNotes();
+user.addNotebook(notebook);
 
-const userStorage = new Storage<User>();
-userStorage.addItem(myUser);
+notebook.addNote("Study", "This is a note about studying TypeScript OOP.", user);
+notebook.listNotes();
+
+const storage = new Storage<User>();
+storage.addItem(user);
